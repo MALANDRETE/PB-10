@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d17">
+<title>PUMP EARLY RADAR — MULTIPLIER HUNTER V2</title>
+<style>
+:root{--bg:#080d17;--panel:#101827;--panel2:#0c1422;--line:#243247;--text:#edf4ff;--muted:#8fa1b9;--green:#36d399;--red:#ff667d;--yellow:#f6c85f;--blue:#69a9ff;--purple:#b99aff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#14243b 0,transparent 55%),var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1200px;margin:auto;padding:16px 14px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#1fce91,#147a92);display:grid;place-items:center;color:#04130f;font-weight:1000;font-size:19px;box-shadow:0 8px 30px #1fce9140}.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--green);font-weight:800}.brand h1{font-size:18px;margin:1px 0 0;letter-spacing:.2px}.brand p{margin:0;color:var(--muted);font-size:11px}.status{border:1px solid var(--line);background:#0e1928;border-radius:99px;padding:7px 10px;color:var(--muted);font-size:11px;white-space:nowrap}.dot{display:inline-block;width:7px;height:7px;background:var(--yellow);border-radius:50%;margin-right:6px}.dot.on{background:var(--green);box-shadow:0 0 10px var(--green)}.dot.off{background:var(--red)}
+.hero{border:1px solid #254b4a;background:linear-gradient(120deg,#102b2a,#102036 70%,#171a33);border-radius:18px;padding:17px;margin-bottom:13px}.heroHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.hero h2{font-size:20px;margin:0 0 4px}.hero p{color:#a8c4c3;margin:0;font-size:12px;max-width:650px}.tag{font-size:10px;font-weight:800;letter-spacing:.7px;padding:5px 8px;border-radius:7px;background:#164537;color:#75f0bd;border:1px solid #28795e}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:16px}.stat{background:#07141b88;border:1px solid #ffffff12;border-radius:11px;padding:10px}.stat small{display:block;color:#94aaa9;font-size:10px}.stat strong{font-size:20px;display:block;margin-top:2px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1.45fr .85fr;gap:13px}.panel{background:linear-gradient(180deg,var(--panel),#0d1522);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:13px;min-width:0}.panelHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.panel h3{font-size:14px;margin:0}.sub{font-size:11px;color:var(--muted)}.controls{display:flex;gap:7px;flex-wrap:wrap}.btn{border:1px solid #2b4059;background:#17263a;color:var(--text);padding:9px 11px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer}.btn.primary{background:#147b60;border-color:#1b9b75;color:white}.btn.ghost{background:transparent}.btn:disabled{opacity:.45;cursor:not-allowed}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.field label{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.field input,.field select{width:100%;background:#08111e;border:1px solid #293a51;border-radius:8px;padding:9px;color:var(--text);font-size:12px;min-width:0}
+.tableWrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:650px}th{text-align:left;color:#8498b2;font-size:10px;font-weight:700;padding:9px 7px;border-bottom:1px solid var(--line)}td{padding:10px 7px;border-bottom:1px solid #1b293a;font-size:12px;vertical-align:middle}tr:last-child td{border-bottom:0}.token{font-weight:800}.muted{color:var(--muted)}.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.score{font-weight:900;color:var(--green)}.pill{display:inline-block;padding:4px 7px;border-radius:6px;font-size:10px;font-weight:800;background:#18372f;color:#74e6b6}.pill.warn{background:#3a3020;color:#f2cd73}.pill.bad{background:#40232d;color:#ff8da0}.pill.blue{background:#1c3049;color:#8fc1ff}
+.empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:12px}.candidate{cursor:pointer}.candidate:hover{background:#142238}.riskBox{display:grid;grid-template-columns:1fr 1fr;gap:8px}.riskMetric{background:#0a1320;border:1px solid #1e2d41;border-radius:10px;padding:10px}.riskMetric small{display:block;color:var(--muted);font-size:10px}.riskMetric b{font-size:17px;display:block;margin-top:3px}.note{font-size:11px;color:var(--muted);line-height:1.5}.warnNote{border-left:3px solid var(--yellow);padding:9px 10px;background:#2a2418;border-radius:0 8px 8px 0;color:#e7d5a6;font-size:11px;margin-top:10px}
+.detail{display:none}.detail.show{display:block}.detailGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.detailGrid div{background:#0a1320;border:1px solid #1e2d41;padding:9px;border-radius:9px}.detailGrid small{display:block;color:var(--muted);font-size:10px}.detailGrid b{display:block;margin-top:3px;font-size:13px}
+.posForm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.posForm .full{grid-column:1/-1}.positions{display:flex;flex-direction:column;gap:8px}.position{padding:10px;border:1px solid var(--line);background:#0a1320;border-radius:10px}.posTop{display:flex;justify-content:space-between;gap:8px}.posPnl{font-weight:900}.good{color:var(--green)}.bad{color:var(--red)}
+.footer{color:#6f819a;text-align:center;font-size:10px;padding:12px}.hidden{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.wrap{padding:12px 10px 30px}.brand h1{font-size:15px}.hero h2{font-size:18px}.stats{gap:7px}.stat strong{font-size:18px}.panel{padding:11px}.status{font-size:10px;padding:6px 8px}}
+</style>
+
+<style id="minimal-v2">
+body{background:#080d14}
+.wrap{max-width:900px;padding:12px 12px 92px}
+.top{margin-bottom:12px}
+.logo{width:38px;height:38px;border-radius:12px}
+.brand h1{font-size:16px}
+.hero{padding:14px;border-radius:16px;background:linear-gradient(120deg,#102923,#101b2a);border-color:#21463d}
+.hero h2{font-size:17px}
+.hero p{font-size:11px}
+.stats{grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.stat{padding:8px;background:#08151a;border-radius:9px}
+.stat strong{font-size:17px}
+.stat small{font-size:9px}
+.stats .stat:last-child{display:none}
+.grid{display:block}
+.panel{padding:12px;border-radius:13px;margin-bottom:10px;background:#0e1724}
+.panelHead{margin-bottom:9px}
+.panel h3{font-size:13px}
+.sub{font-size:10px}
+.filters{grid-template-columns:repeat(2,1fr);gap:7px}
+.field input,.field select{padding:10px}
+.btn{padding:9px 10px}
+.tableWrap{border-radius:9px}
+table{min-width:590px}
+td{padding:9px 6px}
+#tokenRows .empty{padding:24px 8px}
+#detailPanel{margin-top:10px}
+#detailMetrics{grid-template-columns:repeat(2,1fr)}
+#detailWarning{font-size:10px}
+#topList .position{padding:11px}
+#topList .position:active{border-color:#36d399}
+#riskPanel .riskBox{grid-template-columns:repeat(2,1fr)}
+#rulesPanel{display:none}
+#scannerPanel .panelHead{align-items:flex-start}
+#scannerPanel .controls{gap:6px}
+#lastUpdate{width:100%}
+#paperPanel .posForm{grid-template-columns:1fr 1fr}
+#paperPanel .posForm .full{grid-column:1/-1}
+.bottomNav{position:fixed;z-index:50;left:0;right:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0a111cF2;border-top:1px solid #253448;backdrop-filter:blur(16px);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.navBtn{border:0;background:transparent;color:#8193aa;padding:7px 3px;border-radius:9px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.navBtn span:first-child{font-size:17px;line-height:18px}
+.navBtn.active{background:#15352e;color:#71e6b7;font-weight:800}
+.tabPane{display:none}
+.tabPane.active{display:block}
+#topList .position{cursor:pointer}
+#riskPanel .riskMetric{padding:9px}
+#riskPanel .riskMetric b{font-size:16px}
+#paperPanel .position{padding:10px}
+#settingsPanel .note{margin:0}
+@media(min-width:700px){
+ .wrap{padding-bottom:30px}
+ .bottomNav{position:static;max-width:500px;margin:12px auto 0;border:1px solid #253448;border-radius:13px;padding:6px;background:#0a111c}
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .stats .stat:last-child{display:block}
+ #detailMetrics{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">MH</div><div><div class="eyebrow">PUMP EARLY RADAR</div><h1>MULTIPLIER HUNTER <span style="color:var(--green)">V2</span></h1><p>Scanner temprano · Objetivo de búsqueda X3–X10</p></div></div>
+  <div class="status"><span id="dot" class="dot"></span><span id="connection">DESCONECTADO</span></div>
+</header>
+
+<section class="hero">
+  <div class="heroHead"><div><h2>Encuentra candidatos antes del impulso</h2><p>Detección de lanzamientos Pump.fun, enriquecimiento con datos públicos de mercado y puntuación selectiva. El multiplicador es un objetivo de análisis, nunca una predicción garantizada.</p></div><span class="tag">PAPER MODE</span></div>
+  <div class="stats">
+    <div class="stat"><small>TOKENS DETECTADOS</small><strong id="sDetected">0</strong></div>
+    <div class="stat"><small>DATOS DE MERCADO</small><strong id="sEnriched">0</strong></div>
+    <div class="stat"><small>CANDIDATOS ≥ 70</small><strong id="sCandidates">0</strong></div>
+    <div class="stat"><small>OPERACIONES ABIERTAS</small><strong id="sOpen">0</strong></div>
+  </div>
+</section>
+
+<div class="grid">
+<main>
+<section class="panel">
+  <div class="panelHead"><div><h3>LIVE TOKEN SCANNER</h3><div class="sub">Nuevas creaciones y migraciones en tiempo real</div></div><div class="controls"><button class="btn primary" id="connectBtn">Conectar</button><button class="btn ghost" id="clearBtn">Limpiar</button></div></div>
+  <div class="filters">
+    <div class="field"><label>EDAD MÁXIMA (MIN)</label><input id="maxAge" type="number" min="1" max="1440" value="180"></div>
+    <div class="field"><label>LIQUIDEZ MÍN. USD</label><input id="minLiq" type="number" min="0" value="3000"></div>
+    <div class="field"><label>VOLUMEN 1H MÍN. USD</label><input id="minVol" type="number" min="0" value="1000"></div>
+    <div class="field"><label>PUNTUACIÓN MÍN.</label><input id="minScore" type="number" min="0" max="100" value="70"></div>
+  </div>
+  <div class="controls" style="margin-bottom:10px"><button class="btn" id="refreshBtn">Actualizar datos</button><button class="btn" id="demoBtn">Cargar ejemplo (demo)</button><span class="sub" id="lastUpdate" style="align-self:center">Esperando conexión…</span></div>
+  <div class="tableWrap"><table><thead><tr><th>TOKEN</th><th>EDAD</th><th>LIQUIDEZ</th><th>VOL. 1H</th><th>BUY/SELL 1H</th><th>SCORE</th></tr></thead><tbody id="tokenRows"><tr><td colspan="6" class="empty">Conecta el scanner para recibir nuevos lanzamientos.</td></tr></tbody></table></div>
+</section>
+
+<section class="panel detail" id="detailPanel">
+  <div class="panelHead"><div><h3 id="detailTitle">Ficha del token</h3><div class="sub" id="detailMint"></div></div><button class="btn ghost" id="closeDetail">Cerrar</button></div>
+  <div class="detailGrid" id="detailMetrics"></div>
+  <div class="warnNote" id="detailWarning"></div>
+  <div class="controls" style="margin-top:12px"><button class="btn primary" id="paperEntry">Simular entrada</button><button class="btn" id="copyMint">Copiar mint</button><a class="btn" id="dexLink" href="#" target="_blank" rel="noopener" style="text-decoration:none">Ver en DexScreener ↗</a></div>
+</section>
+</main>
+
+<aside>
+<section class="panel">
+  <div class="panelHead"><div><h3>CAPITAL & RIESGO</h3><div class="sub">Configuración de la cuenta simulada</div></div><span class="pill">SIN AUTO-TRADING</span></div>
+  <div class="riskBox">
+    <div class="riskMetric"><small>CAPITAL INICIAL</small><b>$100.00</b></div>
+    <div class="riskMetric"><small>RIESGO / OPERACIÓN</small><b>$2.00</b></div>
+    <div class="riskMetric"><small>PÉRDIDA DIARIA LÍMITE</small><b>$4.00</b></div>
+    <div class="riskMetric"><small>PÉRDIDA SEMANAL LÍMITE</small><b>$8.00</b></div>
+  </div>
+  <div class="field" style="margin-top:11px"><label>STOP PLANIFICADO (%)</label><input id="stopPct" type="number" min="5" max="80" value="20"></div>
+  <div class="riskMetric" style="margin-top:8px"><small>TAMAÑO DE POSICIÓN SEGÚN RIESGO</small><b id="positionSize">$10.00</b><small id="positionFormula">Riesgo $2 ÷ stop 20%</small></div>
+  <div class="warnNote">El stop es una referencia de planificación, no una garantía de ejecución. En tokens ilíquidos, el deslizamiento puede superar el riesgo previsto.</div>
+</section>
+
+<section class="panel">
+  <div class="panelHead"><div><h3>TOP OPPORTUNITIES</h3><div class="sub">Ordenados por puntuación observable</div></div><span class="pill blue">TOP 10</span></div>
+  <div id="topList" class="positions"><div class="empty">Aún no hay candidatos con datos suficientes.</div></div>
+</section>
+
+<section class="panel">
+  <div class="panelHead"><div><h3>PAPER TRADING</h3><div class="sub">Simula entradas y registra resultados</div></div><span class="pill warn">SIMULADO</span></div>
+  <div class="posForm">
+    <div class="field full"><label>MINT DEL TOKEN SELECCIONADO</label><input id="entryMint" placeholder="Selecciona un token de la tabla"></div>
+    <div class="field"><label>PRECIO DE ENTRADA USD</label><input id="entryPrice" type="number" min="0" step="any" placeholder="Automático"></div>
+    <div class="field"><label>STOP (%)</label><input id="entryStop" type="number" min="5" max="80" value="20"></div>
+    <div class="field full"><button class="btn primary" style="width:100%" id="manualEntry">Abrir operación simulada</button></div>
+  </div>
+  <div class="sub" style="margin:12px 0 7px">POSICIONES ABIERTAS</div>
+  <div id="positions" class="positions"><div class="empty">No hay operaciones simuladas.</div></div>
+</section>
+</aside>
+</div>
+
+<section class="panel">
+  <div class="panelHead"><div><h3>REGLAS DEL MULTIPLIER HUNTER</h3><div class="sub">Scoring inicial V1 · Ajustable tras backtesting</div></div></div>
+  <div class="riskBox">
+    <div class="riskMetric"><small>PRESIÓN COMPRADORA</small><b>25 puntos</b></div>
+    <div class="riskMetric"><small>MOMENTUM / CAMBIO</small><b>20 puntos</b></div>
+    <div class="riskMetric"><small>VOLUMEN 1H</small><b>15 puntos</b></div>
+    <div class="riskMetric"><small>LIQUIDEZ</small><b>15 puntos</b></div>
+    <div class="riskMetric"><small>ANTIGÜEDAD</small><b>10 puntos</b></div>
+    <div class="riskMetric"><small>ACTIVIDAD / TRANSACCIONES</small><b>15 puntos</b></div>
+  </div>
+  <p class="note" style="margin-top:10px">La V1 no puede verificar de forma fiable el historial de rentabilidad de wallets, la concentración completa de holders ni la seguridad del contrato solo con el feed de lanzamientos. Esos factores se muestran como no verificados y no se inventan. La puntuación es un filtro heurístico, no una probabilidad de alcanzar X3–X10.</p>
+</section>
+
+<div class="footer">PUMP EARLY RADAR · MULTIPLIER HUNTER V2 · Solo análisis y simulación. No ejecuta compras ni ventas reales.</div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const WS_URL = 'wss://pumpportal.fun/api/data';
+const DEX_URL = 'https://api.dexscreener.com/latest/dex/tokens/';
+const MAX_TOKENS = 100;
+const REFRESH_BATCH = 8;
+const REFRESH_MS = 25000;
+let ws = null, reconnectTimer = null, reconnectDelay = 1500, refreshTimer = null;
+let tokens = new Map(), selectedMint = null, refreshQueue = [], refreshing = false;
+let positions = load('mh_positions', []), stats = load('mh_stats', {detected:0});
+let socketWanted = false;
+
+function load(k, fallback){try{const v=localStorage.getItem(k);return v?JSON.parse(v):fallback}catch(_){return fallback}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
+function num(v){const n=Number(v);return Number.isFinite(n)?n:0}
+function money(v){return '$'+num(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function compact(v){v=num(v);if(v>=1e6)return '$'+(v/1e6).toFixed(2)+'M';if(v>=1e3)return '$'+(v/1e3).toFixed(1)+'K';return '$'+v.toFixed(0)}
+function shortMint(s){return s&&s.length>13?s.slice(0,5)+'…'+s.slice(-5):(s||'—')}
+function ageMin(t){return Math.max(0,(Date.now()-t)/60000)}
+function setStatus(text,mode){$('connection').textContent=text;$('dot').className='dot '+(mode||'')}
+function safeText(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getMint(d){return d.mint||d.tokenAddress||d.address||d.ca||''}
+function getCreated(d){const raw=d.createdAt||d.timestamp||d.created_at; if(raw){const n=Number(raw);return n<1e12?n*1000:n}return Date.now()}
+function fmtAge(m){return m<60?Math.floor(m)+'m':m<1440?(m/60).toFixed(1)+'h':(m/1440).toFixed(1)+'d'}
+function scoreToken(t){
+ const m=t.market||{}, liq=num(m.liquidity?.usd), vol=num(m.volume?.h1), buys=num(m.txns?.h1?.buys), sells=num(m.txns?.h1?.sells), total=buys+sells;
+ const change=num(m.priceChange?.h1), age=ageMin(t.createdAt);
+ let pressure=total?Math.max(0,Math.min(25,((buys/total)-.45)*50)):0;
+ let momentum=change>0?Math.min(20,change/3):Math.max(0,20+change/5);
+ let volume=Math.min(15,vol/500);
+ let liquidity=Math.min(15,liq/1000);
+ let freshness=age<=5?10:age<=15?8:age<=30?6:age<=60?4:age<=180?2:0;
+ let activity=Math.min(15,total/3);
+ let completeness=(liq>0?1:0)+(vol>0?1:0)+(total>0?1:0)+(num(m.priceUsd)>0?1:0);
+ let score=Math.round(Math.max(0,Math.min(100,pressure+momentum+volume+liquidity+freshness+activity)));
+ t.score=score;t.complete=completeness;t.metrics={liq,vol,buys,sells,total,change,age,pressure,momentum,volume,liquidity,freshness,activity};
+ return score;
+}
+function eligible(t){
+ const m=t.market||{}, x=t.metrics||{};
+ return !!m.priceUsd && x.liq>=num($('minLiq').value) && x.vol>=num($('minVol').value) && x.age<=num($('maxAge').value) && t.score>=num($('minScore').value);
+}
+function upsertLaunch(d){
+ const mint=getMint(d);if(!mint)return;
+ let t=tokens.get(mint)||{mint,createdAt:getCreated(d),source:'PumpPortal',market:null};
+ t.name=d.name||t.name||'Unknown';t.symbol=d.symbol||t.symbol||'—';t.uri=d.uri||t.uri||'';
+ t.creator=d.traderPublicKey||d.creator||t.creator||'';
+ t.initialBuy=num(d.initialBuy)||t.initialBuy||0;t.marketCapSol=num(d.marketCapSol)||t.marketCapSol||0;
+ t.bondingCurveKey=d.bondingCurveKey||t.bondingCurveKey||'';
+ t.lastSeen=Date.now();tokens.set(mint,t);stats.detected++;save('mh_stats',stats);
+ trimTokens();render();enqueueRefresh(mint);
+}
+function upsertMigration(d){
+ const mint=getMint(d);if(!mint)return;
+ const t=tokens.get(mint)||{mint,createdAt:getCreated(d),source:'PumpPortal',market:null};
+ t.migrated=true;t.migrationAt=Date.now();t.lastSeen=Date.now();tokens.set(mint,t);enqueueRefresh(mint);render();
+}
+function trimTokens(){if(tokens.size<=MAX_TOKENS)return;const arr=[...tokens.values()].sort((a,b)=>(a.lastSeen||0)-(b.lastSeen||0));while(tokens.size>MAX_TOKENS){const x=arr.shift();if(x)tokens.delete(x.mint)}}
+function connect(){
+ socketWanted=true;clearTimeout(reconnectTimer);
+ if(ws && (ws.readyState===WebSocket.OPEN||ws.readyState===WebSocket.CONNECTING))return;
+ try{setStatus('CONECTANDO','');ws=new WebSocket(WS_URL);
+ ws.onopen=()=>{reconnectDelay=1500;setStatus('EN VIVO','on');ws.send(JSON.stringify({method:'subscribeNewToken'}));ws.send(JSON.stringify({method:'subscribeMigration'}));$('lastUpdate').textContent='Conectado · escuchando lanzamientos';};
+ ws.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch(_){return}if(d.txType==='create'||d.txType==='newToken'||d.type==='newToken'||d.mint&&(!d.txType||d.txType==='create'))upsertLaunch(d);else if(d.txType==='complete'||d.txType==='create_pool'||d.type==='migration')upsertMigration(d);};
+ ws.onerror=()=>setStatus('ERROR DE SOCKET','off');
+ ws.onclose=()=>{setStatus('REINTENTANDO','off');if(socketWanted){reconnectTimer=setTimeout(connect,reconnectDelay);reconnectDelay=Math.min(30000,reconnectDelay*1.8)}};
+ }catch(e){setStatus('NO DISPONIBLE','off')}
+}
+function disconnect(){socketWanted=false;clearTimeout(reconnectTimer);if(ws){try{ws.close()}catch(_){}ws=null}setStatus('DESCONECTADO','off')}
+function enqueueRefresh(mint){if(!refreshQueue.includes(mint))refreshQueue.push(mint);if(!refreshing)processQueue()}
+async function processQueue(){
+ if(refreshing)return;refreshing=true;
+ try{
+  while(refreshQueue.length){
+   const batch=refreshQueue.splice(0,REFRESH_BATCH);
+   await Promise.all(batch.map(async mint=>{try{const r=await fetch(DEX_URL+encodeURIComponent(mint),{cache:'no-store'});if(!r.ok)return;const j=await r.json();const pairs=(j.pairs||[]).filter(p=>p.chainId==='solana'&&p.baseToken?.address===mint);if(!pairs.length)return;
+    pairs.sort((a,b)=>num(b.liquidity?.usd)-num(a.liquidity?.usd));const t=tokens.get(mint);if(!t)return;t.market=pairs[0];t.marketUpdated=Date.now();scoreToken(t);
+   }catch(_){}}));
+   render();await new Promise(r=>setTimeout(r,900));
+  }
+ }finally{refreshing=false}
+}
+async function refreshAll(){
+ const arr=[...tokens.values()].sort((a,b)=>(b.lastSeen||0)-(a.lastSeen||0)).slice(0,30);
+ arr.forEach(t=>{if(!refreshQueue.includes(t.mint))refreshQueue.push(t.mint)});
+ $('lastUpdate').textContent='Actualizando '+arr.length+' tokens…';processQueue();
+}
+function render(){
+ const arr=[...tokens.values()].sort((a,b)=>scoreToken(b)-scoreToken(a));
+ $('sDetected').textContent=stats.detected||tokens.size;
+ $('sEnriched').textContent=arr.filter(t=>t.market).length;
+ $('sCandidates').textContent=arr.filter(t=>eligible(t)).length;
+ $('sOpen').textContent=positions.filter(p=>p.status==='open').length;
+ const rows=arr.filter(t=>ageMin(t.createdAt)<=num($('maxAge').value)||!t.createdAt).slice(0,50);
+ $('tokenRows').innerHTML=rows.length?rows.map(t=>{
+  const x=t.metrics||{};return `<tr class="candidate" data-mint="${safeText(t.mint)}"><td><div class="token">${safeText(t.symbol||t.name||'TOKEN')}</div><div class="muted">${safeText(t.name||'')} · ${shortMint(t.mint)}</div></td><td>${t.createdAt?fmtAge(ageMin(t.createdAt)):'—'}</td><td>${t.market?compact(x.liq):'—'}</td><td>${t.market?compact(x.vol):'—'}</td><td>${t.market&&x.total?`${x.buys}/${x.sells}`:'—'}</td><td>${t.market?`<span class="${t.score>=70?'score':''}">${t.score}</span>`:'<span class="muted">PEND.</span>'}</td></tr>`;
+ }).join(''):'<tr><td colspan="6" class="empty">No hay tokens en memoria. Conecta el scanner.</td></tr>';
+ document.querySelectorAll('[data-mint]').forEach(el=>el.addEventListener('click',()=>showDetail(el.dataset.mint)));
+ renderTop(arr.filter(eligible).slice(0,10));renderPositions();
+}
+function renderTop(arr){
+ $('topList').innerHTML=arr.length?arr.map(t=>`<div class="position" data-top="${safeText(t.mint)}"><div class="posTop"><div><b>${safeText(t.symbol||t.name||'TOKEN')}</b><div class="sub">${shortMint(t.mint)} · ${fmtAge(ageMin(t.createdAt))}</div></div><span class="score">${t.score}/100</span></div><div class="sub" style="margin-top:6px">Liq. ${compact(t.metrics.liq)} · Vol. 1H ${compact(t.metrics.vol)} · ${t.metrics.buys} compras / ${t.metrics.sells} ventas</div></div>`).join(''):'<div class="empty">Aún no hay candidatos que superen todos los filtros.</div>';
+ document.querySelectorAll('[data-top]').forEach(el=>el.addEventListener('click',()=>showDetail(el.dataset.top)));
+}
+function showDetail(mint){
+ const t=tokens.get(mint);if(!t)return;selectedMint=mint;$('detailPanel').classList.add('show');$('detailTitle').textContent=(t.symbol||t.name||'TOKEN')+' · '+(t.score??0)+'/100';$('detailMint').textContent=mint;
+ const m=t.market||{},x=t.metrics||{};
+ const cells=[['PRECIO USD',m.priceUsd?money(m.priceUsd):'Sin dato'],['LIQUIDEZ',m.liquidity?compact(m.liquidity.usd):'Sin dato'],['FDV',m.fdv?compact(m.fdv):'Sin dato'],['VOLUMEN 1H',m.volume?compact(m.volume.h1):'Sin dato'],['CAMBIO 1H',m.priceChange?num(m.priceChange.h1).toFixed(1)+'%':'Sin dato'],['BUY / SELL',m.txns?`${x.buys||0} / ${x.sells||0}`:'Sin dato']];
+ $('detailMetrics').innerHTML=cells.map(c=>`<div><small>${c[0]}</small><b>${c[1]}</b></div>`).join('');
+ $('detailWarning').textContent=t.market?'Datos de mercado obtenidos de DexScreener. Puntuación heurística; holders, wallets y seguridad del contrato no están verificados en esta versión.':'Lanzamiento detectado, pero aún no hay par/mercado indexado. No hay datos suficientes para una entrada.';
+ $('paperEntry').disabled=!m.priceUsd;$('entryMint').value=mint;$('entryPrice').value=m.priceUsd||'';$('entryStop').value=$('stopPct').value;$('dexLink').href='https://dexscreener.com/solana/'+mint;
+}
+function renderPositions(){
+ const open=positions.filter(p=>p.status==='open');
+ $('positions').innerHTML=open.length?open.map(p=>{
+  const t=tokens.get(p.mint),price=num(t?.market?.priceUsd)||p.entryPrice,pnl=(price/p.entryPrice-1)*100,usd=p.positionUsd*(1+pnl/100);
+  return `<div class="position"><div class="posTop"><div><b>${safeText(p.symbol)}</b><div class="sub">${shortMint(p.mint)} · entrada ${money(p.entryPrice)}</div></div><div class="posPnl ${pnl>=0?'good':'bad'}">${pnl>=0?'+':''}${pnl.toFixed(1)}%</div></div><div class="sub" style="margin-top:5px">Posición ${money(p.positionUsd)} · Valor estimado ${money(usd)} · Riesgo planificado ${money(p.riskUsd)}</div><div class="controls" style="margin-top:8px"><button class="btn" data-close="${p.id}">Cerrar simulación</button><a class="btn" href="https://dexscreener.com/solana/${p.mint}" target="_blank" rel="noopener" style="text-decoration:none">Mercado ↗</a></div></div>`;
+ }).join(''):'<div class="empty">No hay operaciones simuladas.</div>';
+ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closePosition(b.dataset.close)));
+}
+function openPaper(mint,price,stop){
+ const t=tokens.get(mint);if(!t||!price||price<=0){alert('No hay precio válido para simular esta entrada.');return}
+ const risk=2,stopPct=Math.max(5,Math.min(80,num(stop)||20)),positionUsd=Math.min(100,risk/(stopPct/100));
+ if(positions.filter(p=>p.status==='open').length>=2){alert('Límite de 2 operaciones simultáneas alcanzado.');return}
+ const openLoss=positions.filter(p=>p.status==='open').reduce((s,p)=>s+p.riskUsd,0);
+ if(openLoss+risk>4){alert('Se superaría el riesgo simultáneo máximo de $4.');return}
+ const today=positions.filter(p=>p.closedAt&&new Date(p.closedAt).toDateString()===new Date().toDateString());
+ const dayLoss=today.reduce((s,p)=>s+Math.min(0,p.realizedPnl||0),0);
+ if(dayLoss<=-4){alert('Límite diario de pérdida alcanzado.');return}
+ positions.push({id:String(Date.now()),mint,symbol:t.symbol||t.name||'TOKEN',entryPrice:num(price),positionUsd,riskUsd:risk,stopPct,status:'open',openedAt:Date.now()});
+ save('mh_positions',positions);render();alert('Entrada simulada registrada. No se ha enviado ninguna transacción.');
+}
+function closePosition(id){
+ const p=positions.find(x=>x.id===id);if(!p)return;const t=tokens.get(p.mint),price=num(t?.market?.priceUsd)||p.entryPrice;
+ p.exitPrice=price;p.realizedPnl=p.positionUsd*(price/p.entryPrice-1);p.status='closed';p.closedAt=Date.now();save('mh_positions',positions);render();
+}
+function updatePositionSize(){
+ const stop=Math.max(5,Math.min(80,num($('stopPct').value)||20)),size=2/(stop/100);
+ $('positionSize').textContent=money(size);$('positionFormula').textContent=`Riesgo $2 ÷ stop ${stop}%`;
+}
+$('connectBtn').addEventListener('click',()=>{if(socketWanted)disconnect();else connect();$('connectBtn').textContent=socketWanted?'Desconectar':'Conectar'});
+$('clearBtn').addEventListener('click',()=>{if(!confirm('¿Limpiar los tokens detectados en esta sesión?'))return;tokens.clear();render();$('detailPanel').classList.remove('show')});
+$('refreshBtn').addEventListener('click',refreshAll);
+$('closeDetail').addEventListener('click',()=>$('detailPanel').classList.remove('show'));
+$('paperEntry').addEventListener('click',()=>{const t=tokens.get(selectedMint);if(t)openPaper(selectedMint,t.market?.priceUsd,$('stopPct').value)});
+$('manualEntry').addEventListener('click',()=>openPaper($('entryMint').value.trim(),num($('entryPrice').value),$('entryStop').value));
+$('copyMint').addEventListener('click',async()=>{if(!selectedMint)return;try{await navigator.clipboard.writeText(selectedMint);$('copyMint').textContent='Copiado';setTimeout(()=>$('copyMint').textContent='Copiar mint',1200)}catch(_){alert(selectedMint)}});
+$('stopPct').addEventListener('input',updatePositionSize);
+$('demoBtn').addEventListener('click',()=>{
+ const now=Date.now(),samples=[
+ {mint:'DEMO_MINT_ALPHA',name:'Demo Alpha',symbol:'ALPHA',createdAt:now-4*60000,market:{chainId:'solana',baseToken:{address:'DEMO_MINT_ALPHA'},priceUsd:'0.000012',fdv:120000,liquidity:{usd:18000},volume:{h1:22000},txns:{h1:{buys:180,sells:65}},priceChange:{h1:42}}},
+ {mint:'DEMO_MINT_BETA',name:'Demo Beta',symbol:'BETA',createdAt:now-19*60000,market:{chainId:'solana',baseToken:{address:'DEMO_MINT_BETA'},priceUsd:'0.000004',fdv:65000,liquidity:{usd:9000},volume:{h1:7800},txns:{h1:{buys:72,sells:40}},priceChange:{h1:18}}},
+ {mint:'DEMO_MINT_GAMMA',name:'Demo Gamma',symbol:'GAMMA',createdAt:now-70*60000,market:{chainId:'solana',baseToken:{address:'DEMO_MINT_GAMMA'},priceUsd:'0.000002',fdv:42000,liquidity:{usd:2500},volume:{h1:600},txns:{h1:{buys:15,sells:22}},priceChange:{h1:-12}}}
+ ];
+ samples.forEach(t=>{t.source='DEMO';tokens.set(t.mint,t);scoreToken(t)});render();$('lastUpdate').textContent='Ejemplos ficticios cargados · modo demo';
+});
+['maxAge','minLiq','minVol','minScore'].forEach(id=>$(id).addEventListener('change',render));
+$('entryMint').addEventListener('change',()=>{const t=tokens.get($('entryMint').value.trim());if(t?.market?.priceUsd)$('entryPrice').value=t.market.priceUsd});
+updatePositionSize();render();
+refreshTimer=setInterval(()=>{if(tokens.size)refreshAll()},REFRESH_MS);
+window.addEventListener('beforeunload',()=>{socketWanted=false;try{ws?.close()}catch(_){}});
+})();
+</script>
+
+<script id="minimal-v2-layout">
+(() => {
+ const $ = id => document.getElementById(id);
+ const grid = document.querySelector('.grid');
+ const scanner = document.querySelector('main > .panel');
+ const detail = $('detailPanel');
+ const asidePanels = [...document.querySelectorAll('aside > .panel')];
+ const risk = asidePanels[0], top = asidePanels[1], paper = asidePanels[2];
+ const rules = document.querySelector('.wrap > .panel:last-of-type');
+ scanner.id = 'scannerPanel'; risk.id = 'riskPanel'; top.id = 'topPanel'; paper.id = 'paperPanel';
+ if(rules) rules.id = 'rulesPanel';
+
+ const nav = document.createElement('nav');
+ nav.className = 'bottomNav';
+ nav.innerHTML = `
+  <button class="navBtn active" data-tab="radar"><span>◉</span><span>RADAR</span></button>
+  <button class="navBtn" data-tab="top"><span>◆</span><span>TOP 5</span></button>
+  <button class="navBtn" data-tab="trading"><span>▣</span><span>TRADING</span></button>
+  <button class="navBtn" data-tab="settings"><span>⚙</span><span>AJUSTES</span></button>`;
+ document.querySelector('.wrap').appendChild(nav);
+
+ const panes = {};
+ ['radar','top','trading','settings'].forEach(name=>{
+   const pane=document.createElement('section');
+   pane.className='tabPane'+(name==='radar'?' active':'');
+   pane.id='tab-'+name;
+   document.querySelector('.hero').after(pane);
+   panes[name]=pane;
+ });
+ panes.radar.append(scanner,detail);
+ panes.top.append(top);
+ panes.trading.append(risk,paper);
+ panes.settings.append(rules);
+ grid.remove();
+
+ function switchTab(name){
+   Object.entries(panes).forEach(([key,pane])=>pane.classList.toggle('active',key===name));
+   nav.querySelectorAll('.navBtn').forEach(btn=>btn.classList.toggle('active',btn.dataset.tab===name));
+   window.scrollTo({top:0,behavior:'smooth'});
+ }
+ nav.querySelectorAll('.navBtn').forEach(btn=>btn.addEventListener('click',()=>switchTab(btn.dataset.tab)));
+
+ // Shorten visual copy while retaining the same live data and controls.
+ const heroTitle=document.querySelector('.hero h2');
+ if(heroTitle) heroTitle.textContent='Detecta oportunidades temprano';
+ const heroText=document.querySelector('.hero p');
+ if(heroText) heroText.textContent='Tokens nuevos, señales de mercado y candidatos X3–X10. Análisis y simulación; sin compras automáticas.';
+ const scannerSub=document.querySelector('#scannerPanel .panelHead .sub');
+ if(scannerSub) scannerSub.textContent='Nuevos lanzamientos en Solana';
+ const riskSub=document.querySelector('#riskPanel .panelHead .sub');
+ if(riskSub) riskSub.textContent='Capital simulado · riesgo controlado';
+ const paperSub=document.querySelector('#paperPanel .panelHead .sub');
+ if(paperSub) paperSub.textContent='Entradas y salidas de prueba';
+ const topSub=document.querySelector('#topPanel .panelHead .sub');
+ if(topSub) topSub.textContent='Mejores puntuaciones que superan los filtros';
+ const settingsHead=document.querySelector('#rulesPanel h3');
+ if(settingsHead) settingsHead.textContent='CRITERIOS DE SELECCIÓN';
+ const settingsSub=document.querySelector('#rulesPanel .sub');
+ if(settingsSub) settingsSub.textContent='Ponderaciones iniciales del algoritmo';
+
+ // Put TOP 5 ahead of the longer scanner table on narrow screens only via tab navigation.
+})();
+</script>
+
+</body>
+</html>
